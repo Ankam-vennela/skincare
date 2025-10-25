@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ AI Skin Analyzer</title>
+    <style>
+        /* Perplexity Design System CSS Variables */
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-teal-800: rgba(41, 150, 161, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-slate-500-rgb: 98, 108, 113;
+            --color-red-500-rgb: 192, 21, 47;
+            --color-red-400-rgb: 255, 84, 89;
+            --color-orange-500-rgb: 168, 75, 47;
+            --color-orange-400-rgb: 230, 129, 97;
+
+            --color-bg-1: rgba(59, 130, 246, 0.08);
+            --color-bg-2: rgba(245, 158, 11, 0.08);
+            --color-bg-3: rgba(34, 197, 94, 0.08);
+            --color-bg-4: rgba(239, 68, 68, 0.08);
+            --color-bg-5: rgba(147, 51, 234, 0.08);
+            --color-bg-6: rgba(249, 115, 22, 0.08);
+            --color-bg-7: rgba(236, 72, 153, 0.08);
+            --color-bg-8: rgba(6, 182, 212, 0.08);
+
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-error: var(--color-red-500);
+            --color-success: var(--color-teal-500);
+            --color-warning: var(--color-orange-500);
+            --color-info: var(--color-slate-500);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+
+            --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-size-xs: 11px;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-md: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 30px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+            --line-height-tight: 1.2;
+            --line-height-normal: 1.5;
+            --letter-spacing-tight: -0.01em;
+
+            --space-0: 0;
+            --space-1: 1px;
+            --space-2: 2px;
+            --space-4: 4px;
+            --space-6: 6px;
+            --space-8: 8px;
+            --space-10: 10px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+
+            --radius-sm: 6px;
+            --radius-base: 8px;
+            --radius-md: 10px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+
+            --duration-fast: 150ms;
+            --duration-normal: 250ms;
+            --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+            --skin-normal: #E3F2FD;
+            --skin-oily: #FFF9C4;
+            --skin-dry: #F5E6D3;
+            --skin-combination: #F3E5F5;
+            --skin-sensitive: #FCE4EC;
+        }
+
+        @font-face {
+            font-family: 'FKGroteskNeue';
+            src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background: var(--color-background);
+            color: var(--color-text);
+            line-height: var(--line-height-normal);
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-card-border);
+            padding: var(--space-12) 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-20);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+            position: relative;
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--space-8);
+            color: var(--color-text-secondary);
+            border-radius: var(--radius-sm);
+            transition: all var(--duration-fast) var(--ease-standard);
+        }
+
+        .nav-dropdown-btn:hover {
+            background: var(--color-secondary);
+        }
+
+        .nav-dropdown-content {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-base);
+            box-shadow: var(--shadow-md);
+            min-width: 180px;
+            padding: var(--space-8) 0;
+            display: none;
+            z-index: 1000;
+        }
+
+        .nav-dropdown:hover .nav-dropdown-content {
+            display: block;
+        }
+
+        .nav-dropdown-content a {
+            display: block;
+            padding: var(--space-10) var(--space-16);
+            color: var(--color-text);
+            text-decoration: none;
+            transition: background var(--duration-fast) var(--ease-standard);
+        }
+
+        .nav-dropdown-content a:hover {
+            background: var(--color-secondary);
+        }
+
+        body.logged-in {
+            padding-top: 70px;
+        }
+
+        /* Auth System Styles */
+        .auth-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--color-surface);
+            padding: var(--space-32);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-card-border);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: var(--space-32);
+        }
+
+        .auth-header h1 {
+            font-size: var(--font-size-3xl);
+            margin-bottom: var(--space-8);
+        }
+
+        .auth-tagline {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-lg);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: var(--space-24);
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: var(--space-12) var(--space-16);
+            background: none;
+            border: none;
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-standard);
+            border-bottom: 3px solid transparent;
+            color: var(--color-text-secondary);
+        }
+
+        .auth-tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: var(--space-16);
+        }
+
+        .input-with-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: var(--space-12);
+            z-index: 2;
+            font-size: var(--font-size-lg);
+        }
+
+        .input-with-icon .form-control {
+            padding-left: var(--space-32);
+        }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: var(--space-8) var(--space-12);
+            font-size: var(--font-size-md);
+            line-height: 1.5;
+            color: var(--color-text);
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            transition: border-color var(--duration-fast) var(--ease-standard);
+        }
+
+        .form-control:focus {
+            border-color: var(--color-primary);
+            outline: 2px solid var(--color-primary);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            display: none;
+        }
+
+        .checkmark {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--duration-fast) var(--ease-standard);
+        }
+
+        .checkbox-label input[type="checkbox"]:checked + .checkmark {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .checkbox-label input[type="checkbox"]:checked + .checkmark::after {
+            content: "✓";
+            color: var(--color-btn-primary-text);
+            font-size: 12px;
+        }
+
+        .forgot-link, .terms-link {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-size: var(--font-size-sm);
+        }
+
+        .forgot-link:hover, .terms-link:hover {
+            text-decoration: underline;
+        }
+
+        .auth-divider {
+            text-align: center;
+            margin: var(--space-20) 0;
+            position: relative;
+            color: var(--color-text-secondary);
+        }
+
+        .auth-divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--color-border);
+        }
+
+        .auth-divider span {
+            background: var(--color-surface);
+            padding: 0 var(--space-16);
+        }
+
+        .form-row {
+            display: flex;
+            gap: var(--space-12);
+        }
+
+        .form-half {
+            flex: 1;
+        }
+
+        /* Common Styles */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .screen {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--color-card-border);
+            padding: var(--space-32);
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity var(--duration-normal) var(--ease-standard), transform var(--duration-normal) var(--ease-standard);
+        }
+
+        .screen.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn {
+            background: var(--color-primary);
+            color: var(--color-btn-primary-text);
+            border: none;
+            padding: var(--space-12) var(--space-20);
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-medium);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-standard);
+            margin: var(--space-8);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-8);
+            text-decoration: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            background: var(--color-primary-hover);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-secondary-hover);
+        }
+
+        .btn-accent {
+            background: var(--color-success);
+            color: var(--color-btn-primary-text);
+        }
+
+        .btn-accent:hover {
+            background: var(--color-teal-600);
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-btn-primary-text);
+        }
+
+        .btn-full-width {
+            width: 100%;
+        }
+
+        .btn-large {
+            padding: var(--space-16) var(--space-24);
+            font-size: var(--font-size-xl);
+            min-width: 200px;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Photo and Camera Styles */
+        .photo-container {
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .photo-preview {
+            max-width: 300px;
+            max-height: 300px;
+            border-radius: var(--radius-base);
+            box-shadow: var(--shadow-sm);
+            margin: 0 auto;
+            display: block;
+        }
+
+        .camera-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        #video {
+            max-width: 100%;
+            height: 300px;
+            border-radius: var(--radius-base);
+            background: #000;
+        }
+
+        #canvas {
+            display: none;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--color-primary);
+            border-radius: var(--radius-base);
+            padding: 40px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-standard);
+        }
+
+        .upload-area:hover {
+            background: var(--color-bg-1);
+            border-color: var(--color-primary-hover);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* Welcome Screen Styles */
+        .welcome-header {
+            text-align: center;
+            margin-bottom: var(--space-32);
+        }
+
+        .welcome-subtitle {
+            font-size: var(--font-size-xl);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-16);
+        }
+
+        .analysis-counter {
+            background: var(--color-bg-1);
+            padding: var(--space-12) var(--space-20);
+            border-radius: var(--radius-full);
+            font-weight: var(--font-weight-medium);
+            display: inline-block;
+        }
+
+        .welcome-actions {
+            display: flex;
+            gap: var(--space-16);
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: var(--space-32);
+        }
+
+        .recent-analysis {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            margin: var(--space-24) 0;
+            text-align: left;
+        }
+
+        .recent-card {
+            display: flex;
+            gap: var(--space-16);
+            align-items: center;
+        }
+
+        .recent-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-base);
+            object-fit: cover;
+        }
+
+        .recent-info {
+            flex: 1;
+        }
+
+        .recent-date {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-8);
+        }
+
+        /* Error and Success Messages */
+        .error-message {
+            background: #FFEBEE;
+            color: #C62828;
+            padding: 15px;
+            border-radius: var(--radius-base);
+            margin: 15px 0;
+            border-left: 4px solid #E57373;
+        }
+
+        .success-message {
+            background: #E8F5E8;
+            color: #2E7D32;
+            padding: 15px;
+            border-radius: var(--radius-base);
+            margin: 15px 0;
+            border-left: 4px solid #4CAF50;
+        }
+
+        /* Analysis Loading Screen Styles */
+        .analysis-progress {
+            margin: var(--space-32) 0;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--color-secondary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-bottom: var(--space-16);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--color-primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .analysis-steps {
+            display: grid;
+            gap: var(--space-12);
+            margin-top: var(--space-24);
+        }
+        
+        .step {
+            padding: var(--space-12);
+            background: var(--color-secondary);
+            border-radius: var(--radius-base);
+            opacity: 0.5;
+            transition: all var(--duration-normal) var(--ease-standard);
+        }
+        
+        .step.active {
+            opacity: 1;
+            background: var(--color-bg-1);
+            border-left: 4px solid var(--color-primary);
+        }
+        
+        /* Report Screen Styles */
+        .report-header {
+            display: flex;
+            gap: var(--space-20);
+            align-items: center;
+            margin-bottom: var(--space-32);
+            padding: var(--space-20);
+            background: var(--color-bg-1);
+            border-radius: var(--radius-lg);
+        }
+        
+        .report-photo img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+        
+        .report-info {
+            flex: 1;
+        }
+        
+        .skin-type-badge {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-8);
+        }
+        
+        .confidence-score {
+            font-size: var(--font-size-lg);
+            color: var(--color-success);
+            font-weight: var(--font-weight-medium);
+            margin-bottom: var(--space-4);
+        }
+        
+        .analysis-date {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+        }
+        
+        .analysis-breakdown {
+            margin-bottom: var(--space-32);
+        }
+        
+        .characteristic-bars {
+            display: grid;
+            gap: var(--space-12);
+            margin-top: var(--space-16);
+        }
+        
+        .char-bar {
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+        }
+        
+        .char-bar label {
+            min-width: 120px;
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+        }
+        
+        .bar {
+            flex: 1;
+            height: 20px;
+            background: var(--color-secondary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+        
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover));
+            transition: width 1s ease;
+        }
+        
+        .char-bar span {
+            min-width: 40px;
+            text-align: right;
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-sm);
+        }
+        
+        .skin-type-details {
+            background: var(--color-surface);
+            padding: var(--space-20);
+            border-radius: var(--radius-base);
+            border: 1px solid var(--color-card-border);
+            margin-bottom: var(--space-24);
+        }
+        
+        .concerns {
+            margin-top: var(--space-12);
+            color: var(--color-text-secondary);
+        }
+        
+        .routine-section {
+            margin-bottom: var(--space-32);
+        }
+        
+        .routine-tabs {
+            display: flex;
+            gap: var(--space-8);
+            margin-bottom: var(--space-16);
+        }
+        
+        .routine-tab {
+            padding: var(--space-8) var(--space-16);
+            border: 1px solid var(--color-border);
+            background: var(--color-secondary);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--ease-standard);
+        }
+        
+        .routine-tab.active {
+            background: var(--color-primary);
+            color: var(--color-btn-primary-text);
+            border-color: var(--color-primary);
+        }
+        
+        .routine-content {
+            display: none;
+        }
+        
+        .routine-content.active {
+            display: block;
+        }
+        
+        .routine-steps {
+            display: grid;
+            gap: var(--space-12);
+        }
+        
+        .routine-step {
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+            padding: var(--space-12);
+            background: var(--color-bg-1);
+            border-radius: var(--radius-base);
+        }
+        
+        .step-number {
+            width: 24px;
+            height: 24px;
+            background: var(--color-primary);
+            color: var(--color-btn-primary-text);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-bold);
+        }
+        
+        .report-tabs {
+            display: flex;
+            gap: var(--space-8);
+            margin-bottom: var(--space-20);
+            border-bottom: 2px solid var(--color-border);
+        }
+        
+        .report-tab {
+            padding: var(--space-12) var(--space-20);
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text-secondary);
+            border-bottom: 3px solid transparent;
+            transition: all var(--duration-fast) var(--ease-standard);
+        }
+        
+        .report-tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+        
+        .tab-content {
+            display: none;
+            min-height: 300px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-20);
+        }
+        
+        .product-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            transition: transform var(--duration-fast) var(--ease-standard);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .product-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+            margin-bottom: var(--space-16);
+        }
+        
+        .product-icon {
+            font-size: var(--font-size-2xl);
+        }
+        
+        .product-category {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-bold);
+        }
+        
+        .product-details {
+            display: grid;
+            gap: var(--space-12);
+        }
+        
+        .product-detail {
+            padding: var(--space-8);
+            background: var(--color-bg-1);
+            border-radius: var(--radius-sm);
+        }
+        
+        .product-detail strong {
+            color: var(--color-primary);
+            font-size: var(--font-size-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .remedies-grid {
+            display: grid;
+            gap: var(--space-20);
+        }
+        
+        .remedy-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+        }
+        
+        .remedy-header {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-16);
+            color: var(--color-primary);
+        }
+        
+        .remedy-benefits {
+            margin-bottom: var(--space-12);
+            padding: var(--space-12);
+            background: var(--color-bg-3);
+            border-radius: var(--radius-sm);
+        }
+        
+        .remedy-usage {
+            margin-bottom: var(--space-12);
+            padding: var(--space-12);
+            background: var(--color-bg-2);
+            border-radius: var(--radius-sm);
+        }
+        
+        .remedy-preparation {
+            padding: var(--space-12);
+            background: var(--color-bg-5);
+            border-radius: var(--radius-sm);
+            font-style: italic;
+        }
+        
+        .tips-content {
+            display: grid;
+            gap: var(--space-20);
+        }
+        
+        .tip-card {
+            padding: var(--space-20);
+            background: var(--color-bg-1);
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--color-primary);
+        }
+        
+        .report-actions {
+            display: flex;
+            gap: var(--space-16);
+            justify-content: center;
+            margin-top: var(--space-32);
+            flex-wrap: wrap;
+        }
+        
+        /* Profile Screen Styles */
+        .profile-header {
+            text-align: center;
+            margin-bottom: var(--space-32);
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--color-primary);
+            color: var(--color-btn-primary-text);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            margin: 0 auto var(--space-16) auto;
+        }
+        
+        .guest-badge {
+            background: var(--color-warning);
+            color: var(--color-btn-primary-text);
+            padding: var(--space-4) var(--space-12);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            margin-top: var(--space-8);
+            display: inline-block;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--space-16);
+            margin-bottom: var(--space-32);
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: var(--space-16);
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+        }
+        
+        .stat-number {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+            margin-bottom: var(--space-4);
+        }
+        
+        .stat-label {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+        
+        .profile-sections {
+            display: grid;
+            gap: var(--space-24);
+        }
+        
+        .profile-section {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+        }
+        
+        .profile-section h3 {
+            margin-bottom: var(--space-16);
+            padding-bottom: var(--space-8);
+            border-bottom: 2px solid var(--color-border);
+        }
+        
+        .settings-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+        
+        .danger-zone {
+            border-color: var(--color-error);
+        }
+        
+        .danger-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+        
+        .btn-danger {
+            background: var(--color-error);
+            color: var(--color-btn-primary-text);
+        }
+        
+        .btn-danger:hover {
+            background: var(--color-red-400);
+        }
+        
+        .history-list {
+            display: grid;
+            gap: var(--space-12);
+        }
+        
+        .history-item {
+            display: flex;
+            gap: var(--space-12);
+            align-items: center;
+            padding: var(--space-12);
+            background: var(--color-bg-1);
+            border-radius: var(--radius-base);
+        }
+        
+        .history-photo {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-base);
+            object-fit: cover;
+        }
+        
+        .history-details {
+            flex: 1;
+        }
+        
+        .history-type {
+            font-weight: var(--font-weight-medium);
+            margin-bottom: var(--space-4);
+        }
+        
+        .history-date {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+        
+        .history-confidence {
+            font-size: var(--font-size-sm);
+            color: var(--color-success);
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: var(--color-text-secondary);
+            font-style: italic;
+            padding: var(--space-20);
+        }
+        
+        .profile-actions {
+            margin-top: var(--space-32);
+            text-align: center;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 var(--space-16);
+            }
+            
+            .auth-container {
+                margin: var(--space-16);
+                padding: var(--space-24);
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .welcome-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-large {
+                min-width: auto;
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .screen {
+                padding: 20px;
+            }
+            
+            .report-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .report-tabs {
+                flex-direction: column;
+            }
+            
+            .report-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .routine-tabs {
+                flex-direction: column;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .char-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: var(--space-8);
+            }
+            
+            .char-bar label {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar (shown after login) -->
+    <nav id="navbar" class="navbar" style="display: none;">
+        <div class="nav-container">
+            <div class="nav-logo">✨ AI Skin Analyzer</div>
+            <div class="nav-user">
+                <span id="nav-username">Welcome!</span>
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-btn">▼</button>
+                    <div class="nav-dropdown-content">
+                        <a href="#" onclick="showProfile()">👤 Profile</a>
+                        <a href="#" onclick="showWelcomeScreen()">🏠 Home</a>
+                        <a href="#" onclick="logout()">🚪 Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Login/Signup Screen -->
+        <div id="auth-screen" class="screen active">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h1>✨ AI Skin Analyzer</h1>
+                    <p class="auth-tagline">Your Personal Skincare Assistant</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="showAuthTab('login')">Login</button>
+                    <button class="auth-tab" onclick="showAuthTab('signup')">Sign Up</button>
+                </div>
+                
+                <!-- Login Form -->
+                <div id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <div class="input-with-icon">
+                            <span class="input-icon">📧</span>
+                            <input type="email" id="login-email" class="form-control" placeholder="Email address" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="input-with-icon">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="login-password" class="form-control" placeholder="Password" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember-me">
+                            <span class="checkmark"></span>
+                            Remember Me
+                        </label>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-full-width" onclick="handleLogin()">Login</button>
+                    
+                    <div class="auth-divider">
+                        <span>OR</span>
+                    </div>
+                    
+                    <button class="btn btn-secondary btn-full-width" onclick="continueAsGuest()">Continue as Guest</button>
+                </div>
+                
+                <!-- Signup Form -->
+                <div id="signup-form" class="auth-form">
+                    <div class="form-group">
+                        <div class="input-with-icon">
+                            <span class="input-icon">👤</span>
+                            <input type="text" id="signup-name" class="form-control" placeholder="Full Name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="input-with-icon">
+                            <span class="input-icon">📧</span>
+                            <input type="email" id="signup-email" class="form-control" placeholder="Email address" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="input-with-icon">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="signup-password" class="form-control" placeholder="Password (min 8 characters)" required minlength="8">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="input-with-icon">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="confirm-password" class="form-control" placeholder="Confirm Password" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group form-half">
+                            <div class="input-with-icon">
+                                <span class="input-icon">🎂</span>
+                                <input type="number" id="signup-age" class="form-control" placeholder="Age (optional)" min="13" max="100">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group form-half">
+                            <select id="signup-gender" class="form-control">
+                                <option value="">Gender (optional)</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="terms-checkbox" required>
+                            <span class="checkmark"></span>
+                            I agree to <a href="#" class="terms-link">Terms &amp; Conditions</a>
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-full-width" onclick="handleSignup()">Create Account</button>
+                </div>
+                
+                <div id="auth-error" class="error-message" style="display: none;"></div>
+                <div id="auth-success" class="success-message" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen">
+            <div class="welcome-header">
+                <h1>Welcome back, <span id="welcome-username">User</span>! ✨</h1>
+                <p class="welcome-subtitle">Let's analyze your skin today</p>
+                <div id="analysis-count" class="analysis-counter">You've completed <span id="analysis-number">0</span> skin analyses</div>
+            </div>
+            
+            <div class="welcome-actions">
+                <button class="btn btn-large" onclick="showCameraScreen()">📸 Take Photo</button>
+                <button class="btn btn-secondary btn-large" onclick="showUploadScreen()">📁 Upload Photo</button>
+            </div>
+            
+            <div id="recent-analysis" class="recent-analysis" style="display: none;">
+                <h3>Recent Analysis</h3>
+                <div class="recent-card">
+                    <img id="recent-photo" class="recent-photo" alt="Recent analysis">
+                    <div class="recent-info">
+                        <div id="recent-type">Normal Skin</div>
+                        <div id="recent-date" class="recent-date">2 days ago</div>
+                        <button class="btn" onclick="viewRecentAnalysis()">View Full Report</button>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 0.9rem; color: var(--color-text-secondary);">🔬 Our AI will automatically detect your skin type</p>
+        </div>
+
+        <!-- Camera Screen -->
+        <div id="camera-screen" class="screen">
+            <h2>📸 Take Your Photo</h2>
+            <p class="subtitle">Position your face in the camera. Our AI will automatically analyze your skin type.</p>
+            
+            <div class="photo-container">
+                <div class="camera-container">
+                    <video id="video" autoplay muted playsinline></video>
+                    <canvas id="canvas"></canvas>
+                </div>
+            </div>
+            
+            <div id="camera-error" class="error-message" style="display: none;"></div>
+            
+            <div>
+                <button id="capture-btn" class="btn btn-accent" onclick="capturePhoto()" disabled>📷 Capture Photo</button>
+                <button class="btn btn-secondary" onclick="showWelcomeScreen()">← Back</button>
+            </div>
+        </div>
+
+        <!-- Upload Screen -->
+        <div id="upload-screen" class="screen">
+            <h2>📁 Upload Your Photo</h2>
+            <p class="subtitle">Select a clear photo of your face. Our AI will automatically analyze your skin type.</p>
+            
+            <div class="upload-area" onclick="document.getElementById('file-input').click()">
+                <div>📤</div>
+                <p>Click here to select a photo<br><small>Supported formats: JPG, JPEG, PNG</small></p>
+            </div>
+            
+            <input type="file" id="file-input" class="file-input" accept="image/jpeg,image/jpg,image/png" onchange="handleFileUpload(event)">
+            
+            <div id="upload-preview" class="photo-container" style="display: none;">
+                <img id="uploaded-image" class="photo-preview" alt="Uploaded photo">
+            </div>
+            
+            <div>
+                <button id="confirm-upload-btn" class="btn btn-accent" onclick="proceedToAnalysis()" disabled>✓ Use This Photo</button>
+                <button class="btn btn-secondary" onclick="showWelcomeScreen()">← Back</button>
+            </div>
+        </div>
+
+        <!-- AI Analysis Loading Screen -->
+        <div id="analysis-screen" class="screen">
+            <h2>🤖 AI Analyzing Your Skin...</h2>
+            <div class="analysis-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div id="analysis-status">Initializing AI analysis...</div>
+            </div>
+            <div class="analysis-steps">
+                <div class="step active">📸 Processing photo...</div>
+                <div class="step">🔍 Detecting skin characteristics...</div>
+                <div class="step">🧬 Analyzing skin type...</div>
+                <div class="step">✨ Generating recommendations...</div>
+            </div>
+        </div>
+
+        <!-- Detailed Analysis Report Screen -->
+        <div id="report-screen" class="screen">
+            <div class="report-header">
+                <div class="report-photo">
+                    <img id="report-photo" class="photo-preview" alt="Analyzed photo">
+                </div>
+                <div class="report-info">
+                    <div class="skin-type-badge" id="skin-type-badge">
+                        <span id="skin-type-emoji">✨</span>
+                        <span id="skin-type-name">Normal Skin</span>
+                    </div>
+                    <div class="confidence-score">AI Confidence: <span id="confidence-percentage">92%</span></div>
+                    <div class="analysis-date" id="analysis-date">Analyzed today</div>
+                </div>
+            </div>
+            
+            <div class="analysis-breakdown">
+                <h3>📊 Analysis Breakdown</h3>
+                <div class="characteristic-bars">
+                    <div class="char-bar">
+                        <label>Oil Level:</label>
+                        <div class="bar"><div class="bar-fill" id="oil-bar"></div></div>
+                        <span id="oil-percent">30%</span>
+                    </div>
+                    <div class="char-bar">
+                        <label>Moisture:</label>
+                        <div class="bar"><div class="bar-fill" id="moisture-bar"></div></div>
+                        <span id="moisture-percent">80%</span>
+                    </div>
+                    <div class="char-bar">
+                        <label>Texture:</label>
+                        <div class="bar"><div class="bar-fill" id="texture-bar"></div></div>
+                        <span id="texture-percent">60%</span>
+                    </div>
+                    <div class="char-bar">
+                        <label>Pore Visibility:</label>
+                        <div class="bar"><div class="bar-fill" id="pore-bar"></div></div>
+                        <span id="pore-percent">25%</span>
+                    </div>
+                    <div class="char-bar">
+                        <label>Redness:</label>
+                        <div class="bar"><div class="bar-fill" id="redness-bar"></div></div>
+                        <span id="redness-percent">15%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skin-type-details">
+                <h3>🔬 Your Skin Type Details</h3>
+                <div id="skin-description"></div>
+                <div class="concerns">
+                    <strong>Main Concerns:</strong> <span id="skin-concerns"></span>
+                </div>
+            </div>
+            
+            <div class="routine-section">
+                <h3>🌅 Recommended Skincare Routine</h3>
+                <div class="routine-tabs">
+                    <button class="routine-tab active" onclick="showRoutineTab('morning')">Morning</button>
+                    <button class="routine-tab" onclick="showRoutineTab('evening')">Evening</button>
+                </div>
+                <div id="morning-routine" class="routine-content active">
+                    <div class="routine-steps"></div>
+                </div>
+                <div id="evening-routine" class="routine-content">
+                    <div class="routine-steps"></div>
+                </div>
+            </div>
+            
+            <div class="report-tabs">
+                <button class="report-tab active" onclick="showReportTab('products')">🧴 Products</button>
+                <button class="report-tab" onclick="showReportTab('remedies')">🌿 Natural Remedies</button>
+                <button class="report-tab" onclick="showReportTab('tips')">💡 Tips</button>
+            </div>
+            
+            <div id="products-tab" class="tab-content active">
+                <h3>🧴 Recommended Products</h3>
+                <div id="products-list" class="products-grid"></div>
+            </div>
+            
+            <div id="remedies-tab" class="tab-content">
+                <h3>🌿 Natural Remedies</h3>
+                <div id="remedies-list" class="remedies-grid"></div>
+            </div>
+            
+            <div id="tips-tab" class="tab-content">
+                <h3>💡 Skincare Tips</h3>
+                <div id="tips-content" class="tips-content"></div>
+            </div>
+            
+            <div class="report-actions">
+                <button class="btn btn-primary" onclick="downloadReport()">📄 Download Report</button>
+                <button class="btn btn-secondary" onclick="shareReport()">📤 Share Report</button>
+                <button class="btn btn-accent" onclick="showWelcomeScreen()">🏠 Back to Home</button>
+            </div>
+        </div>
+
+        <!-- Profile Screen -->
+        <div id="profile-screen" class="screen">
+            <div class="profile-header">
+                <div class="profile-avatar" id="profile-avatar">U</div>
+                <h2 id="profile-name">User Name</h2>
+                <p id="profile-email">user@example.com</p>
+                <div id="guest-badge" class="guest-badge" style="display: none;">Guest User</div>
+            </div>
+            
+            <div class="profile-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-analyses">0</div>
+                    <div class="stat-label">Total Analyses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="member-days">0</div>
+                    <div class="stat-label">Days as Member</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="common-skin-type">-</div>
+                    <div class="stat-label">Most Common Type</div>
+                </div>
+            </div>
+            
+            <div class="profile-sections">
+                <div class="profile-section">
+                    <h3>📊 Analysis History</h3>
+                    <div id="history-list" class="history-list"></div>
+                </div>
+                
+                <div class="profile-section">
+                    <h3>⚙️ Account Settings</h3>
+                    <div class="settings-buttons">
+                        <button class="btn btn-secondary" onclick="editProfile()">✏️ Edit Profile</button>
+                        <button class="btn btn-secondary" onclick="changePassword()">🔒 Change Password</button>
+                        <button class="btn btn-secondary" onclick="exportData()">💾 Export My Data</button>
+                    </div>
+                </div>
+                
+                <div class="profile-section danger-zone">
+                    <h3>🚪 Account Actions</h3>
+                    <div class="danger-buttons">
+                        <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                        <button id="delete-account-btn" class="btn btn-danger" onclick="deleteAccount()" style="display: none;">Delete Account</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-actions">
+                <button class="btn btn-primary" onclick="showWelcomeScreen()">🏠 Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentPhoto = null;
+        let selectedSkinType = null;
+        let videoStream = null;
+        let videoElement = null;
+        let currentUser = null;
+        let currentAnalysis = null;
+        
+        // CRITICAL: Complete Skin Type Data with UNIQUE recommendations for each type
+        const SKIN_TYPE_DATA = {
+            "Normal": {
+                emoji: "✨",
+                color: "#E3F2FD",
+                description: "Well-balanced sebum production, smooth texture, medium pores, even tone, few skin issues",
+                concerns: "Maintaining balance, preventing aging",
+                
+                products: [
+                    {
+                        category: "Cleanser",
+                        icon: "🧴",
+                        ingredients: "Ceramides, Hyaluronic Acid, Glycerin",
+                        why: "Maintains natural balance without stripping",
+                        examples: "CeraVe Hydrating Cleanser, Cetaphil Gentle Cleanser",
+                        howToUse: "Use morning and night, massage gently for 30 seconds"
+                    },
+                    {
+                        category: "Toner",
+                        icon: "💦",
+                        ingredients: "Rose Water, Glycerin",
+                        why: "Balances pH and adds hydration",
+                        examples: "Thayers Rose Petal Toner, Fresh Rose Deep Hydration Toner",
+                        howToUse: "Apply with cotton pad after cleansing"
+                    },
+                    {
+                        category: "Serum",
+                        icon: "✨",
+                        ingredients: "Hyaluronic Acid, Vitamin C, Vitamin E, Retinoids, Niacinamide",
+                        why: "Prevents aging and maintains radiance",
+                        examples: "The Ordinary Niacinamide, Skinceuticals CE Ferulic",
+                        howToUse: "Apply 2-3 drops after toner, before moisturizer"
+                    },
+                    {
+                        category: "Moisturizer",
+                        icon: "💙",
+                        ingredients: "Ceramides, Peptides, Hyaluronic Acid",
+                        why: "Locks in moisture and strengthens barrier",
+                        examples: "CeraVe Daily Moisturizing Lotion, Neutrogena Hydro Boost",
+                        howToUse: "Apply liberally morning and night as final step"
+                    }
+                ],
+                
+                remedies: [
+                    {
+                        ingredient: "🍯 Honey",
+                        benefits: "Natural humectant that moisturizes, antibacterial properties prevent acne, antioxidants protect skin",
+                        usage: "Apply thin layer as mask for 10-15 minutes, rinse with lukewarm water. Use 2-3 times weekly.",
+                        preparation: "Use raw, organic honey for best results"
+                    },
+                    {
+                        ingredient: "🌿 Aloe Vera",
+                        benefits: "Hydrates deeply, improves skin elasticity, prevents wrinkles, soothes irritation",
+                        usage: "Apply fresh gel directly to face for 15-20 minutes. Can be used daily.",
+                        preparation: "Extract fresh gel from aloe leaf or use 99% pure aloe gel"
+                    },
+                    {
+                        ingredient: "🥛 Yogurt",
+                        benefits: "Rich in lactic acid for gentle exfoliation, nourishes, moisturizes, reduces tan",
+                        usage: "Apply plain yogurt as mask for 10 minutes, rinse. Use 2 times weekly.",
+                        preparation: "Use plain, unsweetened yogurt at room temperature"
+                    },
+                    {
+                        ingredient: "🌼 Turmeric",
+                        benefits: "Anti-inflammatory, antibacterial, reduces hyperpigmentation, brightens complexion",
+                        usage: "Mix 1 tsp turmeric with honey or milk, apply for 10-15 minutes. Use weekly.",
+                        preparation: "Mix small amounts to avoid staining; patch test first"
+                    }
+                ]
+            },
+            
+            "Oily": {
+                emoji: "💧",
+                color: "#FFF9C4",
+                description: "Excess sebum production, shiny/greasy appearance especially in T-zone, enlarged pores, prone to acne/blackheads/whiteheads",
+                concerns: "Oil control, acne prevention, pore minimization",
+                
+                products: [
+                    {
+                        category: "Cleanser",
+                        icon: "🧴",
+                        ingredients: "Salicylic Acid, Glycolic Acid, Niacinamide",
+                        why: "Penetrates pores to remove excess oil and prevent breakouts",
+                        examples: "La Roche-Posay Effaclar, Neutrogena Oil-Free Acne Wash",
+                        howToUse: "Use twice daily, foam well and rinse thoroughly"
+                    },
+                    {
+                        category: "Toner",
+                        icon: "💦",
+                        ingredients: "Niacinamide, Salicylic Acid, Glycolic Acid, Lactic Acid",
+                        why: "Exfoliates, minimizes pores, controls oil production",
+                        examples: "Paula's Choice 2% BHA Liquid, The Ordinary Glycolic Acid Toner",
+                        howToUse: "Swipe across face with cotton pad, avoid eye area"
+                    },
+                    {
+                        category: "Serum",
+                        icon: "✨",
+                        ingredients: "Salicylic Acid, Niacinamide, Tea Tree Oil, Benzoyl Peroxide, Retinol",
+                        why: "Targets acne, regulates sebum, refines skin texture",
+                        examples: "The Ordinary Niacinamide 10% + Zinc 1%, Paula's Choice 2% BHA",
+                        howToUse: "Apply to clean skin, start with every other night"
+                    },
+                    {
+                        category: "Moisturizer",
+                        icon: "💙",
+                        ingredients: "Hyaluronic Acid, Dimethicone, Green Tea Extract",
+                        why: "Hydrates without adding oil, mattifies skin",
+                        examples: "Neutrogena Hydro Boost Water Gel, La Roche-Posay Effaclar Mat",
+                        howToUse: "Use lightweight gel formula morning and night"
+                    }
+                ],
+                
+                remedies: [
+                    {
+                        ingredient: "🍋 Lemon Juice",
+                        benefits: "Rich in citric acid that absorbs excess oil, natural astringent, prevents acne, antibacterial",
+                        usage: "Dilute with equal parts water, apply with cotton pad for 10 minutes. Use 2-3 times weekly.",
+                        preparation: "Always dilute and patch test; can be photosensitizing, use at night only"
+                    },
+                    {
+                        ingredient: "🌿 Aloe Vera",
+                        benefits: "Controls oil production without drying, antibacterial properties fight acne, soothes inflammation",
+                        usage: "Apply pure aloe gel 2-3 times daily, leave for 20-30 minutes or overnight.",
+                        preparation: "Use fresh aloe gel or 99% pure commercial gel"
+                    },
+                    {
+                        ingredient: "🥒 Cucumber",
+                        benefits: "Natural astringent that tightens pores, removes excess oil, provides cooling effect, reduces inflammation",
+                        usage: "Blend cucumber and apply juice, or rub slices directly on face for 15 minutes.",
+                        preparation: "Chill cucumber in fridge for extra cooling effect"
+                    },
+                    {
+                        ingredient: "🏺 Multani Mitti (Fuller's Earth)",
+                        benefits: "Absorbs excess oil, sweat, and dirt from pores, tightens skin, improves circulation",
+                        usage: "Mix 2 tbsp with rose water to form paste, apply until dry (15-20 min), rinse with cold water. Use 2-3 times weekly.",
+                        preparation: "Don't let it dry completely to avoid irritation"
+                    },
+                    {
+                        ingredient: "🍅 Tomato",
+                        benefits: "Contains natural salicylic acid, absorbs oil, unclogs pores, reduces blackheads",
+                        usage: "Apply tomato pulp or slices for 10-15 minutes. Mix pulp with sugar for gentle scrub.",
+                        preparation: "Use ripe tomatoes, can combine with honey"
+                    }
+                ]
+            },
+            
+            "Dry": {
+                emoji: "🌵",
+                color: "#F5E6D3",
+                description: "Insufficient moisture, tight/rough texture, flaky appearance, fine pores, prone to wrinkles and irritation",
+                concerns: "Deep hydration, moisture retention, preventing dryness and premature aging",
+                
+                products: [
+                    {
+                        category: "Cleanser",
+                        icon: "🧴",
+                        ingredients: "Glycerin, Vitamins B5 & B3, Hyaluronic Acid",
+                        why: "Cleanses without stripping natural oils, adds moisture",
+                        examples: "CeraVe Hydrating Cream Cleanser, La Roche-Posay Toleriane Cleanser",
+                        howToUse: "Use cream-based cleanser, massage gently, rinse with lukewarm water"
+                    },
+                    {
+                        category: "Toner",
+                        icon: "💦",
+                        ingredients: "Glycerin, Rose Water, Hyaluronic Acid",
+                        why: "Adds hydration layer, preps skin for moisture absorption",
+                        examples: "Klairs Supple Preparation Toner, Fresh Rose Deep Hydration Toner",
+                        howToUse: "Pat gently into skin with hands or cotton pad"
+                    },
+                    {
+                        category: "Serum",
+                        icon: "✨",
+                        ingredients: "Hyaluronic Acid, Lactic Acid, Ceramides, Peptides, Argan Oil, Shea Butter",
+                        why: "Deeply hydrates, locks moisture, repairs barrier",
+                        examples: "The Ordinary Hyaluronic Acid 2% + B5, Drunk Elephant B-Hydra Serum",
+                        howToUse: "Apply generous amount to damp skin for maximum absorption"
+                    },
+                    {
+                        category: "Moisturizer",
+                        icon: "💙",
+                        ingredients: "Ceramides, Glycerin, Lactic Acid, Shea Butter, Mineral Oil",
+                        why: "Creates protective barrier, intensive moisture",
+                        examples: "CeraVe Moisturizing Cream, Weleda Skin Food, Aquaphor",
+                        howToUse: "Apply thick layer morning and night, reapply throughout day if needed"
+                    }
+                ],
+                
+                remedies: [
+                    {
+                        ingredient: "🥥 Coconut Oil",
+                        benefits: "Rich in fatty acids and antioxidants, deeply moisturizes, reduces inflammation, repairs skin barrier",
+                        usage: "Massage gently into skin, leave overnight or for 20 minutes. Use 3-4 times weekly.",
+                        preparation: "Use virgin, cold-pressed coconut oil. Warm slightly for easier application"
+                    },
+                    {
+                        ingredient: "🍯 Honey",
+                        benefits: "Excellent humectant that draws moisture into skin, antibacterial, keeps skin hydrated for hours",
+                        usage: "Apply as thick mask for 15-20 minutes or mix with other hydrating ingredients.",
+                        preparation: "Use raw, unprocessed honey for maximum benefits"
+                    },
+                    {
+                        ingredient: "🫒 Olive Oil",
+                        benefits: "Rich in Vitamin E and antioxidants, prevents early aging, provides healthy glow, deeply nourishes",
+                        usage: "Massage extra virgin olive oil on dry areas, especially before bed. Can leave overnight.",
+                        preparation: "Use extra virgin, cold-pressed olive oil"
+                    },
+                    {
+                        ingredient: "🍌 Banana",
+                        benefits: "Rich in potassium, Vitamins A & B, hydrates and moisturizes deeply, softens skin",
+                        usage: "Mash ripe banana and apply as mask for 15-20 minutes, rinse with lukewarm water.",
+                        preparation: "Use overripe bananas; mix with honey or yogurt"
+                    },
+                    {
+                        ingredient: "🥑 Avocado",
+                        benefits: "Rich in oleic and linoleic acids, smooths and moisturizes, packed with vitamins",
+                        usage: "Mash ripe avocado and apply as mask for 15-20 minutes. Use 2-3 times weekly.",
+                        preparation: "Use very ripe avocado; can mix with honey or olive oil"
+                    }
+                ]
+            },
+            
+            "Combination": {
+                emoji: "🎭",
+                color: "#F3E5F5",
+                description: "Mix of skin types - oily T-zone (forehead, nose, chin) with dry or normal cheeks",
+                concerns: "Balancing different zones, preventing both oiliness and dryness",
+                
+                products: [
+                    {
+                        category: "Cleanser",
+                        icon: "🧴",
+                        ingredients: "Balanced formula, Glycolic Acid",
+                        why: "Addresses both oily and dry areas without over-correcting",
+                        examples: "CeraVe Foaming Facial Cleanser, Neutrogena Fresh Foaming Cleanser",
+                        howToUse: "Use gentle gel formula twice daily"
+                    },
+                    {
+                        category: "Toner",
+                        icon: "💦",
+                        ingredients: "Niacinamide, Salicylic Acid (for T-zone)",
+                        why: "Balances oil in T-zone while hydrating cheeks",
+                        examples: "Thayers Witch Hazel, Paula's Choice Pore-Reducing Toner",
+                        howToUse: "Apply more to T-zone, less to dry areas"
+                    },
+                    {
+                        category: "Serum",
+                        icon: "✨",
+                        ingredients: "Hyaluronic Acid, Vitamin C, Niacinamide",
+                        why: "Multi-benefit formula suitable for mixed skin needs",
+                        examples: "The Ordinary Niacinamide + Zinc, Vichy Mineral 89",
+                        howToUse: "Apply all over, provides balance for all zones"
+                    },
+                    {
+                        category: "Moisturizer",
+                        icon: "💙",
+                        ingredients: "Hyaluronic Acid, Niacinamide",
+                        why: "Lightweight hydration that doesn't add oil",
+                        examples: "Clinique Dramatically Different Moisturizing Gel, Neutrogena Hydro Boost",
+                        howToUse: "Apply lighter layer on T-zone, more on dry areas"
+                    }
+                ],
+                
+                remedies: [
+                    {
+                        ingredient: "🍌🍋 Banana + Lemon Juice",
+                        benefits: "Banana moisturizes dry areas, lemon cleanses and controls oil in T-zone, brightens overall",
+                        usage: "Mash 1/2 banana with 1 tsp lemon juice, apply for 15-20 minutes. Use 2 times weekly.",
+                        preparation: "Apply more to dry areas, less lemon on sensitive skin"
+                    },
+                    {
+                        ingredient: "🍊🥛 Dried Orange Peel + Yogurt",
+                        benefits: "Orange peel provides Vitamin C and controls oil, yogurt cools and hydrates",
+                        usage: "Grind dried orange peels, mix with 2 tbsp yogurt, apply for 15-20 minutes.",
+                        preparation: "Dry orange peels in sun for 2-3 days, then grind to powder"
+                    },
+                    {
+                        ingredient: "🥒🍯 Cucumber Juice + Honey",
+                        benefits: "Cucumber de-tans and controls T-zone oil, honey hydrates dry areas and tightens pores",
+                        usage: "Mix 2 tbsp cucumber juice with 1 tbsp honey, apply for 15-20 minutes.",
+                        preparation: "Blend fresh cucumber and strain juice"
+                    },
+                    {
+                        ingredient: "🌾 Oatmeal",
+                        benefits: "Absorbs excess oil in T-zone, calms irritation, gentle exfoliation for whole face",
+                        usage: "Mix ground oats with water or honey, apply as mask focusing on T-zone for 15 minutes.",
+                        preparation: "Use colloidal oatmeal or finely ground oats"
+                    }
+                ]
+            },
+            
+            "Sensitive": {
+                emoji: "🌸",
+                color: "#FCE4EC",
+                description: "Easily irritated, prone to redness/inflammation, reacts to products, experiences stinging/swelling/itching",
+                concerns: "Avoiding irritation, reducing redness, gentle care, strengthening skin barrier",
+                
+                products: [
+                    {
+                        category: "Cleanser",
+                        icon: "🧴",
+                        ingredients: "Aloe Vera, Chamomile, No Fragrance",
+                        why: "Ultra-gentle, hypoallergenic, no irritating ingredients",
+                        examples: "Vanicream Gentle Facial Cleanser, La Roche-Posay Toleriane Cleanser",
+                        howToUse: "Use fragrance-free formula, don't over-cleanse"
+                    },
+                    {
+                        category: "Toner",
+                        icon: "💦",
+                        ingredients: "Glycerin, Rose Water, Aloe Vera",
+                        why: "Calms redness, alcohol-free, soothes irritation",
+                        examples: "Klairs Supple Preparation Unscented Toner, Avene Thermal Spring Water",
+                        howToUse: "Pat gently, never rub or use harsh cotton pads"
+                    },
+                    {
+                        category: "Serum",
+                        icon: "✨",
+                        ingredients: "Hyaluronic Acid, Peptides, Azelaic Acid",
+                        why: "Reduces redness, strengthens barrier, minimal ingredients",
+                        examples: "La Roche-Posay Toleriane Ultra Serum, The Ordinary Azelaic Acid",
+                        howToUse: "Patch test first, introduce slowly"
+                    },
+                    {
+                        category: "Moisturizer",
+                        icon: "💙",
+                        ingredients: "Ceramides, Colloidal Oatmeal, Shea Butter",
+                        why: "Repairs barrier, deeply soothing, fragrance-free",
+                        examples: "CeraVe Moisturizing Cream, Aveeno Eczema Therapy, Vanicream",
+                        howToUse: "Apply generously, reapply when skin feels tight"
+                    }
+                ],
+                
+                remedies: [
+                    {
+                        ingredient: "🌿 Aloe Vera",
+                        benefits: "Soothes inflammation, reduces redness, gentle hydration, healing properties",
+                        usage: "Apply pure gel directly for 20 minutes, no harsh scrubbing. Can use multiple times daily.",
+                        preparation: "Use 99% pure aloe vera gel without additives; patch test first"
+                    },
+                    {
+                        ingredient: "🌼 Chamomile",
+                        benefits: "Powerful anti-inflammatory, calms irritation, soothes sensitive skin, reduces redness",
+                        usage: "Brew chamomile tea, cool completely, apply with cotton pad or as compress for 10-15 minutes.",
+                        preparation: "Use organic chamomile tea; can refrigerate for cooling effect"
+                    },
+                    {
+                        ingredient: "🌾 Oatmeal Bath",
+                        benefits: "Reduces inflammation, moisturizes, soothes itchy and irritated skin",
+                        usage: "Add colloidal oatmeal to bath or make gentle paste for face mask. Leave 10-15 minutes.",
+                        preparation: "Use colloidal (finely ground) oatmeal; never scrub"
+                    },
+                    {
+                        ingredient: "🥒 Cucumber",
+                        benefits: "Cooling and soothing, reduces inflammation, hydrates gently",
+                        usage: "Apply chilled cucumber slices or juice gently for 15 minutes. Avoid harsh rubbing.",
+                        preparation: "Refrigerate cucumber beforehand; blend gently"
+                    }
+                ]
+            }
+        };
+        
+        // Function to get unique recommendations for each skin type
+        function getRecommendationsForSkinType(skinType) {
+            const data = SKIN_TYPE_DATA[skinType];
+            if (!data) {
+                console.error("Invalid skin type:", skinType);
+                return null;
+            }
+            return data;
+        }
+        
+        // User Management - In-Memory Storage (no localStorage due to sandbox restrictions)
+        let users = [
+            { 
+                id: 1, 
+                name: "Demo User", 
+                email: "demo@example.com", 
+                password: "demo123", 
+                age: 25, 
+                gender: "female", 
+                history: [], 
+                createdAt: new Date('2024-01-15') 
+            }
+        ];
+        
+        // Sample skin type tips for each type
+        const SKIN_TYPE_TIPS = {
+            'Normal': [
+                '✅ Maintain your current routine - it\'s working!',
+                '🌞 Always use sunscreen to prevent premature aging',
+                '💧 Stay hydrated and maintain a balanced diet',
+                '😴 Get adequate sleep for skin repair and regeneration',
+                '🚫 Avoid over-cleansing or using too many products'
+            ],
+            'Oily': [
+                '🧼 Don\'t over-cleanse - it can increase oil production',
+                '💧 Use oil-free, non-comedogenic products',
+                '🌿 Clay masks 1-2 times per week can help absorb excess oil',
+                '🚫 Avoid touching your face throughout the day',
+                '🍃 Choose gel-based moisturizers over cream-based ones'
+            ],
+            'Dry': [
+                '🛁 Use lukewarm water, not hot, when cleansing',
+                '⏰ Apply moisturizer to damp skin for better absorption',
+                '🌙 Use a humidifier in your bedroom',
+                '💊 Consider hyaluronic acid serums for hydration',
+                '☀️ Protect skin from harsh weather conditions'
+            ],
+            'Combination': [
+                '🎭 Use different products for different face zones',
+                '🧴 Apply toner more to T-zone, less to dry areas',
+                '💧 Use gel moisturizer on oily areas, cream on dry areas',
+                '🌿 Clay masks only on T-zone, hydrating masks on cheeks',
+                '⚖️ Balance is key - don\'t over-treat any area'
+            ],
+            'Sensitive': [
+                '🧪 Always patch test new products first',
+                '🚫 Avoid fragrances, alcohol, and harsh chemicals',
+                '🌡️ Use cool water and gentle, fragrance-free products',
+                '☀️ Use mineral sunscreens instead of chemical ones',
+                '📅 Introduce new products one at a time'
+            ]
+        };
+        
+        // Authentication Functions
+        function showAuthTab(tabName) {
+            // Remove active class from all tabs and forms
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.auth-form').forEach(form => {
+                form.classList.remove('active');
+            });
+            
+            // Add active class to selected tab and form
+            event.target.classList.add('active');
+            document.getElementById(tabName + '-form').classList.add('active');
+        }
+        
+        function handleLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            
+            clearAuthMessages();
+            
+            if (!email || !password) {
+                showAuthError('Please fill in all required fields');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showAuthError('Please enter a valid email address');
+                return;
+            }
+            
+            const result = login(email, password);
+            if (result.success) {
+                showAuthSuccess('Login successful! Welcome back.');
+                setTimeout(() => {
+                    loginUser(result.user);
+                }, 1000);
+            } else {
+                showAuthError(result.error);
+            }
+        }
+        
+        function handleSignup() {
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const age = document.getElementById('signup-age').value;
+            const gender = document.getElementById('signup-gender').value;
+            const termsAccepted = document.getElementById('terms-checkbox').checked;
+            
+            clearAuthMessages();
+            
+            // Validation
+            if (!name || !email || !password || !confirmPassword) {
+                showAuthError('Please fill in all required fields');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showAuthError('Please enter a valid email address');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showAuthError('Password must be at least 8 characters long');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showAuthError('Passwords do not match');
+                return;
+            }
+            
+            if (!termsAccepted) {
+                showAuthError('Please accept the Terms & Conditions');
+                return;
+            }
+            
+            const result = signup(name, email, password, age, gender);
+            if (result.success) {
+                showAuthSuccess('Account created successfully! Welcome to AI Skin Analyzer.');
+                setTimeout(() => {
+                    loginUser(result.user);
+                }, 1000);
+            } else {
+                showAuthError(result.error);
+            }
+        }
+        
+        function continueAsGuest() {
+            const guestUser = {
+                id: 0,
+                name: "Guest User",
+                email: "guest",
+                isGuest: true,
+                history: [],
+                createdAt: new Date()
+            };
+            
+            showAuthSuccess('Continuing as guest...');
+            setTimeout(() => {
+                loginUser(guestUser);
+            }, 500);
+        }
+        
+        function login(email, password) {
+            const user = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+            if (user) {
+                return { success: true, user: user };
+            }
+            return { success: false, error: 'Invalid email or password' };
+        }
+        
+        function signup(name, email, password, age, gender) {
+            // Check if email already exists
+            if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) {
+                return { success: false, error: 'This email is already registered' };
+            }
+            
+            // Create new user
+            const newUser = {
+                id: users.length + 1,
+                name: name,
+                email: email,
+                password: password,
+                age: age ? parseInt(age) : null,
+                gender: gender || null,
+                history: [],
+                createdAt: new Date()
+            };
+            
+            users.push(newUser);
+            return { success: true, user: newUser };
+        }
+        
+        function loginUser(user) {
+            currentUser = user;
+            
+            // Show navbar for non-guest users
+            if (!user.isGuest) {
+                document.getElementById('navbar').style.display = 'block';
+                document.getElementById('nav-username').textContent = `Welcome, ${user.name}!`;
+                document.body.classList.add('logged-in');
+            }
+            
+            updateWelcomeScreen();
+            showScreen('welcome-screen');
+            
+            console.log(`✅ User logged in: ${user.name} (${user.isGuest ? 'Guest' : 'Registered'})`);
+        }
+        
+        function logout() {
+            currentUser = null;
+            document.getElementById('navbar').style.display = 'none';
+            document.body.classList.remove('logged-in');
+            
+            // Clean up camera stream if active
+            stopCamera();
+            
+            // Clear forms
+            document.getElementById('login-email').value = '';
+            document.getElementById('login-password').value = '';
+            clearAuthMessages();
+            
+            showScreen('auth-screen');
+            console.log('✅ User logged out');
+        }
+        
+        function updateWelcomeScreen() {
+            if (!currentUser) return;
+            
+            document.getElementById('welcome-username').textContent = currentUser.name;
+            
+            // Update analysis count
+            const analysisCount = currentUser.history ? currentUser.history.length : 0;
+            document.getElementById('analysis-number').textContent = analysisCount;
+            
+            // Show recent analysis if available
+            if (currentUser.history && currentUser.history.length > 0) {
+                const recent = currentUser.history[currentUser.history.length - 1];
+                document.getElementById('recent-analysis').style.display = 'block';
+                document.getElementById('recent-photo').src = recent.photo;
+                document.getElementById('recent-type').textContent = recent.skinType + ' Skin';
+                document.getElementById('recent-date').textContent = formatDate(recent.date);
+            } else {
+                document.getElementById('recent-analysis').style.display = 'none';
+            }
+        }
+        
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function showAuthError(message) {
+            const errorDiv = document.getElementById('auth-error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            document.getElementById('auth-success').style.display = 'none';
+        }
+        
+        function showAuthSuccess(message) {
+            const successDiv = document.getElementById('auth-success');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            document.getElementById('auth-error').style.display = 'none';
+        }
+        
+        function clearAuthMessages() {
+            document.getElementById('auth-error').style.display = 'none';
+            document.getElementById('auth-success').style.display = 'none';
+        }
+
+        // Screen navigation functions
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function showWelcomeScreen() {
+            if (!currentUser) {
+                showScreen('auth-screen');
+                return;
+            }
+            
+            updateWelcomeScreen();
+            showScreen('welcome-screen');
+            
+            // Clean up camera stream if active
+            stopCamera();
+        }
+
+        function showCameraScreen() {
+            showScreen('camera-screen');
+            initCamera();
+        }
+
+        function showUploadScreen() {
+            showScreen('upload-screen');
+        }
+
+        // FIXED: Working Camera Implementation
+        async function initCamera() {
+            videoElement = document.getElementById('video');
+            const captureBtn = document.getElementById('capture-btn');
+            const errorDiv = document.getElementById('camera-error');
+            
+            // Show loading message
+            errorDiv.innerHTML = '<strong>📷 Requesting camera access...</strong><br>Please allow camera permissions when prompted.';
+            errorDiv.style.display = 'block';
+            errorDiv.className = 'success-message';
+            
+            try {
+                // Check browser support
+                if (!navigator.mediaDevices?.getUserMedia) {
+                    throw new Error('Camera not supported by this browser. Please use a modern browser like Chrome, Firefox, or Safari.');
+                }
+                
+                // Request camera with proper constraints
+                const constraints = {
+                    video: {
+                        facingMode: 'user', // Front camera for selfies
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    },
+                    audio: false // No audio needed
+                };
+                
+                // Get media stream
+                videoStream = await navigator.mediaDevices.getUserMedia(constraints);
+                
+                // Attach stream to video element
+                videoElement.srcObject = videoStream;
+                
+                // Wait for video to be ready and play
+                videoElement.onloadedmetadata = () => {
+                    videoElement.play().then(() => {
+                        captureBtn.disabled = false;
+                        errorDiv.style.display = 'none';
+                        console.log('✅ Camera initialized successfully');
+                    }).catch(err => {
+                        console.error('Error playing video:', err);
+                        showCameraError('Failed to start camera preview');
+                    });
+                };
+                
+            } catch (error) {
+                console.error('❌ Camera initialization failed:', error);
+                showCameraError(error);
+            }
+        }
+        
+        function showCameraError(error) {
+            const errorDiv = document.getElementById('camera-error');
+            const captureBtn = document.getElementById('capture-btn');
+            
+            let errorMessage = '';
+            let errorName = typeof error === 'string' ? 'GenericError' : error.name;
+            let errorText = typeof error === 'string' ? error : error.message;
+            
+            if (errorName === 'NotAllowedError' || errorName === 'PermissionDeniedError') {
+                errorMessage = `
+                    <strong>🚫 Camera Permission Denied</strong><br>
+                    Camera access was blocked. To enable:<br>
+                    • Click the camera icon in your browser's address bar<br>
+                    • Or go to browser settings → Privacy → Camera<br>
+                    • Refresh the page after granting permission<br><br>
+                    <strong>Alternative:</strong> Use the upload option below
+                `;
+            } else if (errorName === 'NotFoundError') {
+                errorMessage = `
+                    <strong>📷 No Camera Found</strong><br>
+                    No camera device was detected. This could mean:<br>
+                    • Your device doesn't have a camera<br>
+                    • Camera is being used by another application<br>
+                    • Camera drivers are not installed<br><br>
+                    Please use the upload option instead.
+                `;
+            } else if (errorName === 'NotReadableError') {
+                errorMessage = `
+                    <strong>🔒 Camera In Use</strong><br>
+                    Camera is already being used by another application.<br>
+                    Please close other camera apps and try again.
+                `;
+            } else {
+                errorMessage = `
+                    <strong>⚠️ Camera Error</strong><br>
+                    Unable to access camera: ${errorText}<br><br>
+                    Please try the upload option instead.
+                `;
+            }
+            
+            errorMessage += '<br><button class="btn btn-primary" onclick="showUploadScreen()" style="margin-top: 15px;">📁 Upload Photo Instead</button>';
+            errorMessage += '<button class="btn btn-secondary" onclick="initCamera()" style="margin-top: 15px; margin-left: 10px;">🔄 Try Camera Again</button>';
+            
+            errorDiv.innerHTML = errorMessage;
+            errorDiv.className = 'error-message';
+            errorDiv.style.display = 'block';
+            captureBtn.disabled = true;
+        }
+        
+        function stopCamera() {
+            if (videoStream) {
+                videoStream.getTracks().forEach(track => {
+                    track.stop();
+                    console.log('🛑 Camera track stopped:', track.kind);
+                });
+                videoStream = null;
+            }
+            if (videoElement) {
+                videoElement.srcObject = null;
+            }
+        }
+
+        function capturePhoto() {
+            if (!videoElement || !videoStream) {
+                showNotification('❌ Camera not ready. Please wait for camera to initialize.');
+                return;
+            }
+            
+            const canvas = document.getElementById('canvas');
+            const context = canvas.getContext('2d');
+            
+            // Set canvas size to match video
+            canvas.width = videoElement.videoWidth || 640;
+            canvas.height = videoElement.videoHeight || 480;
+            
+            // Draw the current video frame to canvas
+            context.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
+            
+            // Get image as data URL
+            currentPhoto = canvas.toDataURL('image/jpeg', 0.9);
+            
+            // Stop camera stream after capture
+            stopCamera();
+            
+            console.log('📸 Photo captured successfully');
+            showNotification('✅ Photo captured! Proceeding to analysis...');
+            
+            // Proceed to analysis
+            setTimeout(() => {
+                proceedToAnalysis();
+            }, 500);
+        }
+
+        // File upload functions
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file && file.type.match(/image\/(jpeg|jpg|png)/)) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentPhoto = e.target.result;
+                    const preview = document.getElementById('uploaded-image');
+                    preview.src = currentPhoto;
+                    document.getElementById('upload-preview').style.display = 'block';
+                    document.getElementById('confirm-upload-btn').disabled = false;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                alert('Please select a valid image file (JPG, JPEG, or PNG)');
+            }
+        }
+
+        // Proceed to AI analysis
+        function proceedToAnalysis() {
+            if (!currentPhoto) return;
+            
+            // Show analysis loading screen first
+            showAnalysisLoading();
+        }
+        
+        function showAnalysisLoading() {
+            showScreen('analysis-screen');
+            
+            // Simulate AI analysis steps
+            const steps = [
+                { message: 'Processing photo...', progress: 25 },
+                { message: 'Detecting skin characteristics...', progress: 50 },
+                { message: 'Analyzing skin type...', progress: 75 },
+                { message: 'Generating recommendations...', progress: 100 }
+            ];
+            
+            let currentStep = 0;
+            const progressBar = document.querySelector('.progress-fill');
+            const statusText = document.getElementById('analysis-status');
+            const stepElements = document.querySelectorAll('.step');
+            
+            function nextStep() {
+                if (currentStep < steps.length) {
+                    const step = steps[currentStep];
+                    progressBar.style.width = step.progress + '%';
+                    statusText.textContent = step.message;
+                    
+                    // Update step indicators
+                    stepElements.forEach((el, index) => {
+                        el.classList.toggle('active', index <= currentStep);
+                    });
+                    
+                    currentStep++;
+                    
+                    if (currentStep < steps.length) {
+                        setTimeout(nextStep, 1000 + Math.random() * 1000);
+                    } else {
+                        // Analysis complete, show results
+                        setTimeout(completeAnalysis, 500);
+                    }
+                }
+            }
+            
+            nextStep();
+        }
+        
+        function completeAnalysis() {
+            // For demo purposes, simulate AI analysis result
+            const mockResults = ['Normal', 'Oily', 'Dry', 'Combination', 'Sensitive'];
+            const detectedType = mockResults[Math.floor(Math.random() * mockResults.length)];
+            
+            // Save mock analysis to user history
+            if (currentUser && !currentUser.isGuest) {
+                const analysisRecord = {
+                    id: Date.now(),
+                    date: new Date(),
+                    photo: currentPhoto,
+                    skinType: detectedType,
+                    isAI: true,
+                    confidence: Math.floor(80 + Math.random() * 15)
+                };
+                
+                if (!currentUser.history) {
+                    currentUser.history = [];
+                }
+                currentUser.history.push(analysisRecord);
+                
+                // Update the user in the users array
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex >= 0) {
+                    users[userIndex] = currentUser;
+                }
+                
+                console.log(`💾 Analysis saved for ${currentUser.name}:`, analysisRecord);
+            }
+            
+            // Store current analysis for report screen
+            currentAnalysis = {
+                date: new Date(),
+                photo: currentPhoto,
+                skinType: detectedType,
+                confidence: Math.floor(80 + Math.random() * 15),
+                characteristics: generateMockCharacteristics(detectedType)
+            };
+            
+            // Show detailed report
+            showAnalysisReport(currentAnalysis);
+        }
+        
+        function generateMockCharacteristics(skinType) {
+            const baseCharacteristics = {
+                'Normal': { oil: 30, moisture: 80, texture: 60, pores: 25, redness: 15 },
+                'Oily': { oil: 85, moisture: 40, texture: 45, pores: 80, redness: 25 },
+                'Dry': { oil: 15, moisture: 25, texture: 30, pores: 10, redness: 35 },
+                'Combination': { oil: 60, moisture: 55, texture: 50, pores: 60, redness: 20 },
+                'Sensitive': { oil: 25, moisture: 45, texture: 35, pores: 20, redness: 75 }
+            };
+            
+            const base = baseCharacteristics[skinType] || baseCharacteristics['Normal'];
+            
+            // Add some randomness
+            return {
+                oil: Math.max(0, Math.min(100, base.oil + (Math.random() - 0.5) * 20)),
+                moisture: Math.max(0, Math.min(100, base.moisture + (Math.random() - 0.5) * 20)),
+                texture: Math.max(0, Math.min(100, base.texture + (Math.random() - 0.5) * 20)),
+                pores: Math.max(0, Math.min(100, base.pores + (Math.random() - 0.5) * 20)),
+                redness: Math.max(0, Math.min(100, base.redness + (Math.random() - 0.5) * 20))
+            };
+        }
+
+        // Analysis Report Functions
+        function showAnalysisReport(analysis) {
+            // Populate report header
+            document.getElementById('report-photo').src = analysis.photo;
+            document.getElementById('skin-type-emoji').textContent = SKIN_TYPE_DATA[analysis.skinType].emoji;
+            document.getElementById('skin-type-name').textContent = analysis.skinType + ' Skin';
+            document.getElementById('confidence-percentage').textContent = analysis.confidence + '%';
+            document.getElementById('analysis-date').textContent = 'Analyzed ' + formatDate(analysis.date);
+            
+            // Set skin type badge color
+            const badge = document.getElementById('skin-type-badge');
+            badge.style.background = SKIN_TYPE_DATA[analysis.skinType].color;
+            
+            // Populate characteristic bars
+            const chars = analysis.characteristics;
+            updateCharacteristicBar('oil-bar', 'oil-percent', chars.oil);
+            updateCharacteristicBar('moisture-bar', 'moisture-percent', chars.moisture);
+            updateCharacteristicBar('texture-bar', 'texture-percent', chars.texture);
+            updateCharacteristicBar('pore-bar', 'pore-percent', chars.pores);
+            updateCharacteristicBar('redness-bar', 'redness-percent', chars.redness);
+            
+            // Populate skin type details
+            const skinData = SKIN_TYPE_DATA[analysis.skinType];
+            document.getElementById('skin-description').textContent = skinData.description;
+            document.getElementById('skin-concerns').textContent = skinData.concerns;
+            
+            // Generate routines
+            generateMorningRoutine(skinData);
+            generateEveningRoutine(skinData);
+            
+            // Populate products tab
+            populateProductsTab(skinData.products);
+            
+            // Populate remedies tab
+            populateRemediesTab(skinData.remedies);
+            
+            // Populate tips tab
+            populateTipsTab(analysis.skinType);
+            
+            showScreen('report-screen');
+        }
+        
+        function updateCharacteristicBar(barId, percentId, value) {
+            const bar = document.getElementById(barId);
+            const percent = document.getElementById(percentId);
+            
+            setTimeout(() => {
+                bar.style.width = value + '%';
+                percent.textContent = Math.round(value) + '%';
+            }, 500);
+        }
+        
+        function generateMorningRoutine(skinData) {
+            const routineSteps = [
+                { step: 1, icon: '☀️', title: 'Cleanser', description: skinData.products[0].category + ' - ' + skinData.products[0].howToUse },
+                { step: 2, icon: '💦', title: 'Toner', description: skinData.products[1].category + ' - ' + skinData.products[1].howToUse },
+                { step: 3, icon: '✨', title: 'Serum', description: skinData.products[2].category + ' - ' + skinData.products[2].howToUse },
+                { step: 4, icon: '💙', title: 'Moisturizer', description: skinData.products[3].category + ' - ' + skinData.products[3].howToUse },
+                { step: 5, icon: '☀️', title: 'Sunscreen', description: 'Apply SPF 30+ sunscreen as final step' }
+            ];
+            
+            const container = document.querySelector('#morning-routine .routine-steps');
+            container.innerHTML = routineSteps.map(step => `
+                <div class="routine-step">
+                    <div class="step-number">${step.step}</div>
+                    <div>
+                        <div style="font-weight: var(--font-weight-medium);">${step.icon} ${step.title}</div>
+                        <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">${step.description}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function generateEveningRoutine(skinData) {
+            const routineSteps = [
+                { step: 1, icon: '🌙', title: 'Cleanser', description: skinData.products[0].category + ' - Double cleanse in evening' },
+                { step: 2, icon: '💦', title: 'Toner', description: skinData.products[1].category + ' - ' + skinData.products[1].howToUse },
+                { step: 3, icon: '✨', title: 'Treatment Serum', description: 'Apply treatment serums (retinol, acids) if using' },
+                { step: 4, icon: '💙', title: 'Night Moisturizer', description: 'Apply heavier moisturizer for overnight repair' }
+            ];
+            
+            const container = document.querySelector('#evening-routine .routine-steps');
+            container.innerHTML = routineSteps.map(step => `
+                <div class="routine-step">
+                    <div class="step-number">${step.step}</div>
+                    <div>
+                        <div style="font-weight: var(--font-weight-medium);">${step.icon} ${step.title}</div>
+                        <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">${step.description}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function populateProductsTab(products) {
+            const container = document.getElementById('products-list');
+            container.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-header">
+                        <div class="product-icon">${product.icon}</div>
+                        <div class="product-category">${product.category}</div>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-detail">
+                            <strong>Key Ingredients:</strong><br>
+                            ${product.ingredients}
+                        </div>
+                        <div class="product-detail">
+                            <strong>Why It Works:</strong><br>
+                            ${product.why}
+                        </div>
+                        <div class="product-detail">
+                            <strong>Product Examples:</strong><br>
+                            ${product.examples}
+                        </div>
+                        <div class="product-detail">
+                            <strong>How to Use:</strong><br>
+                            ${product.howToUse}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function populateRemediesTab(remedies) {
+            const container = document.getElementById('remedies-list');
+            container.innerHTML = remedies.map(remedy => `
+                <div class="remedy-card">
+                    <div class="remedy-header">${remedy.ingredient}</div>
+                    <div class="remedy-benefits">
+                        <strong>Benefits:</strong> ${remedy.benefits}
+                    </div>
+                    <div class="remedy-usage">
+                        <strong>How to Use:</strong> ${remedy.usage}
+                    </div>
+                    <div class="remedy-preparation">
+                        <strong>Preparation Tips:</strong> ${remedy.preparation}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function populateTipsTab(skinType) {
+            const tips = {
+                'Normal': [
+                    '✅ Maintain your current routine - it\'s working!',
+                    '🌞 Always use sunscreen to prevent premature aging',
+                    '💧 Stay hydrated and maintain a balanced diet',
+                    '😴 Get adequate sleep for skin repair and regeneration',
+                    '🚫 Avoid over-cleansing or using too many products'
+                ],
+                'Oily': [
+                    '🧼 Don\'t over-cleanse - it can increase oil production',
+                    '💧 Use oil-free, non-comedogenic products',
+                    '🌿 Clay masks 1-2 times per week can help absorb excess oil',
+                    '🚫 Avoid touching your face throughout the day',
+                    '🍃 Choose gel-based moisturizers over cream-based ones'
+                ],
+                'Dry': [
+                    '🛁 Use lukewarm water, not hot, when cleansing',
+                    '⏰ Apply moisturizer to damp skin for better absorption',
+                    '🌙 Use a humidifier in your bedroom',
+                    '💊 Consider hyaluronic acid serums for hydration',
+                    '☀️ Protect skin from harsh weather conditions'
+                ],
+                'Combination': [
+                    '🎭 Use different products for different face zones',
+                    '🧴 Apply toner more to T-zone, less to dry areas',
+                    '💦 Use gel moisturizer on oily areas, cream on dry areas',
+                    '🌿 Clay masks only on T-zone, hydrating masks on cheeks',
+                    '⚖️ Balance is key - don\'t over-treat any area'
+                ],
+                'Sensitive': [
+                    '🧪 Always patch test new products first',
+                    '🚫 Avoid fragrances, alcohol, and harsh chemicals',
+                    '🌡️ Use cool water and gentle, fragrance-free products',
+                    '☀️ Use mineral sunscreens instead of chemical ones',
+                    '📅 Introduce new products one at a time'
+                ]
+            };
+            
+            const container = document.getElementById('tips-content');
+            container.innerHTML = (tips[skinType] || tips['Normal']).map(tip => `
+                <div class="tip-card">
+                    ${tip}
+                </div>
+            `).join('');
+        }
+        
+        function showRoutineTab(tabName) {
+            document.querySelectorAll('.routine-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.routine-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + '-routine').classList.add('active');
+        }
+        
+        function showReportTab(tabName) {
+            document.querySelectorAll('.report-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+        
+        function downloadReport() {
+            showNotification('📄 Report download feature coming soon!');
+        }
+        
+        function shareReport() {
+            showNotification('📤 Report sharing feature coming soon!');
+        }
+        
+        // Profile Functions
+        function showProfile() {
+            if (!currentUser) {
+                showNotification('⚠️ Please log in to view profile');
+                return;
+            }
+            
+            updateProfileScreen();
+            showScreen('profile-screen');
+        }
+        
+        function updateProfileScreen() {
+            // Update profile header
+            document.getElementById('profile-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            document.getElementById('profile-name').textContent = currentUser.name;
+            document.getElementById('profile-email').textContent = currentUser.email;
+            
+            if (currentUser.isGuest) {
+                document.getElementById('guest-badge').style.display = 'inline-block';
+                document.getElementById('delete-account-btn').style.display = 'none';
+            } else {
+                document.getElementById('guest-badge').style.display = 'none';
+                document.getElementById('delete-account-btn').style.display = 'inline-block';
+            }
+            
+            // Update stats
+            const analysisCount = currentUser.history ? currentUser.history.length : 0;
+            document.getElementById('total-analyses').textContent = analysisCount;
+            
+            const memberDays = Math.ceil((new Date() - new Date(currentUser.createdAt)) / (1000 * 60 * 60 * 24));
+            document.getElementById('member-days').textContent = memberDays;
+            
+            const mostCommonType = getMostCommonSkinType();
+            document.getElementById('common-skin-type').textContent = mostCommonType;
+            
+            // Update history list
+            renderHistoryList();
+        }
+        
+        function getMostCommonSkinType() {
+            if (!currentUser.history || currentUser.history.length === 0) {
+                return '-';
+            }
+            
+            const typeCounts = {};
+            currentUser.history.forEach(analysis => {
+                typeCounts[analysis.skinType] = (typeCounts[analysis.skinType] || 0) + 1;
+            });
+            
+            let mostCommon = '';
+            let maxCount = 0;
+            for (const [type, count] of Object.entries(typeCounts)) {
+                if (count > maxCount) {
+                    maxCount = count;
+                    mostCommon = type;
+                }
+            }
+            
+            return mostCommon;
+        }
+        
+        function renderHistoryList() {
+            const container = document.getElementById('history-list');
+            
+            if (!currentUser.history || currentUser.history.length === 0) {
+                container.innerHTML = '<p class="empty-state">No analysis history yet. Take your first photo!</p>';
+                return;
+            }
+            
+            container.innerHTML = currentUser.history.map((analysis, index) => `
+                <div class="history-item">
+                    <img src="${analysis.photo}" alt="Analysis ${index + 1}" class="history-photo">
+                    <div class="history-details">
+                        <div class="history-type">${analysis.skinType} ${SKIN_TYPE_DATA[analysis.skinType].emoji}</div>
+                        <div class="history-date">${formatDate(analysis.date)}</div>
+                        <div class="history-confidence">${analysis.confidence}% confidence</div>
+                    </div>
+                    <button class="btn" onclick="viewHistoryReport(${index})">View Report</button>
+                </div>
+            `).join('');
+        }
+        
+        function viewHistoryReport(index) {
+            if (!currentUser.history || !currentUser.history[index]) return;
+            
+            const analysis = currentUser.history[index];
+            // Add characteristics if not present (for older records)
+            if (!analysis.characteristics) {
+                analysis.characteristics = generateMockCharacteristics(analysis.skinType);
+            }
+            
+            showAnalysisReport(analysis);
+        }
+        
+        function editProfile() {
+            showNotification('✏️ Profile editing feature coming soon!');
+        }
+        
+        function changePassword() {
+            showNotification('🔒 Password change feature coming soon!');
+        }
+        
+        function exportData() {
+            showNotification('💾 Data export feature coming soon!');
+        }
+        
+        function deleteAccount() {
+            if (currentUser.isGuest) return;
+            
+            if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                // Remove user from users array
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex >= 0) {
+                    users.splice(userIndex, 1);
+                }
+                
+                showNotification('🗑️ Account deleted successfully');
+                logout();
+            }
+        }
+        
+        function showHistory() {
+            showProfile(); // History is now part of the profile screen
+        }
+        
+        function viewRecentAnalysis() {
+            if (!currentUser.history || currentUser.history.length === 0) return;
+            
+            const recent = currentUser.history[currentUser.history.length - 1];
+            // Add characteristics if not present (for older records)
+            if (!recent.characteristics) {
+                recent.characteristics = generateMockCharacteristics(recent.skinType);
+            }
+            
+            showAnalysisReport(recent);
+        }
+        
+        function formatDate(date) {
+            const now = new Date();
+            const analysisDate = new Date(date);
+            const diffTime = Math.abs(now - analysisDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 0) {
+                return 'Today';
+            } else if (diffDays === 1) {
+                return 'Yesterday';
+            } else if (diffDays < 7) {
+                return `${diffDays} days ago`;
+            } else {
+                return analysisDate.toLocaleDateString();
+            }
+        }
+        
+        // Show notification function
+        function showNotification(message) {
+            // Create or update existing notification
+            let notification = document.getElementById('notification');
+            if (!notification) {
+                notification = document.createElement('div');
+                notification.id = 'notification';
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: var(--color-success);
+                    color: var(--color-btn-primary-text);
+                    padding: 15px;
+                    border-radius: var(--radius-base);
+                    box-shadow: var(--shadow-md);
+                    z-index: 1000;
+                    max-width: 300px;
+                    white-space: pre-line;
+                `;
+                document.body.appendChild(notification);
+            }
+            
+            notification.textContent = message;
+            notification.style.display = 'block';
+            
+            // Hide after 4 seconds
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 AI Skin Analyzer loading...');
+            
+            // Show auth screen by default
+            showScreen('auth-screen');
+            
+            console.log('✅ AI Skin Analyzer ready!');
+            console.log('📊 Loaded skin type data for:', Object.keys(SKIN_TYPE_DATA));
+        });
+    </script>
+</body>
+</html>
